@@ -9,7 +9,9 @@ Everything that changes lives in `data/workshop.json`:
 | What | Where in the JSON |
 | --- | --- |
 | Title, dates, host, venue, contact email | `event` |
-| Talk submission and registration links | `links.talkSubmission`, `links.registration` |
+| Talk submission and registration links | `links.talkSubmission`, `links.registration` (both point to the form) |
+| Where form responses are sent | `forms.endpoint` |
+| Last day to submit talks (YYYY-MM-DD) | `forms.talkSubmissionCloses` |
 | Deadlines (shown as written) | `deadlines.talkSubmission`, `deadlines.registration` |
 | Speakers: name, affiliation, role, photo | `speakers` |
 | Programme for each day | `programme` |
@@ -23,6 +25,23 @@ Empty values are handled for you:
 - A speaker without a `photo` gets initials. To add a photo, put it in `assets/img/` and set `"photo": "assets/img/name.jpg"`.
 
 In the programme, a slot with `"type": "break"` is shown as a break row.
+
+## Registration form
+
+The form lives at `register/`. Everyone registers to attend; people who want to present also fill in the talk details, which open when they choose "Yes, I would like to submit a talk". The site's "Submit a talk" buttons open the form with that option already selected.
+
+Responses go to a Google Sheet through Google Apps Script:
+
+1. Create a Google Sheet, then open **Extensions → Apps Script**.
+2. Replace the editor's contents with `apps-script/registration.gs` and save.
+3. Choose **Deploy → New deployment**, select **Web app**, set **Execute as: Me** and **Who has access: Anyone**, then deploy and approve the permissions.
+4. Copy the web-app URL (it ends in `/exec`) into `forms.endpoint` in `data/workshop.json`.
+
+Each registration is added to a **Registrations** tab, and each talk submission also to a **Talks** tab with a Status column for selection. Both tabs are created on the first submission.
+
+Until `forms.endpoint` is set, the form shows "Registration is not open yet" and cannot be submitted. To stop new talk submissions after the deadline, set `forms.talkSubmissionCloses`; people can still register to attend.
+
+To email each person a confirmation, set `SEND_CONFIRMATION = true` in the script and create a new deployment version.
 
 ## Publish on GitHub Pages
 

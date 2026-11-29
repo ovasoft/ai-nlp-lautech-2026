@@ -18,8 +18,13 @@
   },
 
   "links": {
-    "talkSubmission": "",
-    "registration": ""
+    "talkSubmission": "register/?type=talk",
+    "registration": "register/"
+  },
+
+  "forms": {
+    "endpoint": "",
+    "talkSubmissionCloses": ""
   },
 
   "deadlines": {

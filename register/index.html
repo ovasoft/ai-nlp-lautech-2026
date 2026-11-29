@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Register: Advancing African Research in AI and NLP</title>
+  <meta name="description" content="Register to attend, or submit a talk, for the AI and NLP workshop at LAUTECH, 17–18 December 2026.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to form</a>
+
+  <header class="hero">
+    <nav class="nav wrap" aria-label="Main">
+      <a class="brand" href="../" data-bind="event.shortName">AI &amp; NLP Workshop</a>
+      <div class="nav-links">
+        <a href="../#programme">Programme</a>
+        <a href="../#speakers">Speakers</a>
+        <a href="../#call">Call for talks</a>
+      </div>
+    </nav>
+    <div class="wrap hero-body hero-compact">
+      <p class="eyebrow eyebrow-accent"><span data-bind="event.dates"></span> · LAUTECH, Ogbomoso</p>
+      <h1>Register for the workshop</h1>
+      <p class="lede">Register to attend, and tell us if you would like to present your research in one of the oral sessions.</p>
+    </div>
+  </header>
+
+  <main id="main" class="wrap form-page">
+    <p class="notice" data-closed hidden>Registration is not open yet. Please check back soon.</p>
+
+    <form id="reg" novalidate>
+      <fieldset class="form-block">
+        <legend>About you</legend>
+        <div class="field-grid">
+          <div class="field">
+            <label for="fullName">Full name <span class="req">*</span></label>
+            <input id="fullName" name="fullName" type="text" autocomplete="name" required maxlength="120">
+          </div>
+          <div class="field">
+            <label for="email">Email <span class="req">*</span></label>
+            <input id="email" name="email" type="email" autocomplete="email" required maxlength="160">
+          </div>
+          <div class="field">
+            <label for="phone">Phone or WhatsApp <span class="opt">(optional)</span></label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="40">
+          </div>
+          <div class="field">
+            <label for="institution">Institution or organisation <span class="req">*</span></label>
+            <input id="institution" name="institution" type="text" autocomplete="organization" required maxlength="160">
+          </div>
+          <div class="field">
+            <label for="country">Country <span class="req">*</span></label>
+            <input id="country" name="country" type="text" autocomplete="country-name" required maxlength="80" value="Nigeria">
+          </div>
+          <div class="field">
+            <label for="role">Role <span class="req">*</span></label>
+            <select id="role" name="role" required>
+              <option value="">Choose one</option>
+              <option>Undergraduate student</option>
+              <option>MSc or MPhil student</option>
+              <option>PhD student</option>
+              <option>Postdoctoral researcher</option>
+              <option>Lecturer or assistant lecturer</option>
+              <option>Senior lecturer or reader</option>
+              <option>Professor</option>
+              <option>Research administrator</option>
+              <option>Industry practitioner</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="field field-wide">
+            <label for="field">Main research area <span class="req">*</span></label>
+            <select id="field" name="field" required>
+              <option value="">Choose one</option>
+              <option>Natural language processing</option>
+              <option>Machine learning</option>
+              <option>Computer vision</option>
+              <option>Speech</option>
+              <option>Data science</option>
+              <option>AI applied to another field</option>
+              <option>Computer science, not AI</option>
+              <option>Other</option>
+            </select>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="form-block">
+        <legend>Attendance</legend>
+        <fieldset class="choice-group" id="days">
+          <legend>Which days will you attend? <span class="req">*</span></legend>
+          <label class="choice"><input type="checkbox" name="days" value="Day 1"> <span>Day 1 · <span data-day="0">Thursday 17 December</span></span></label>
+          <label class="choice"><input type="checkbox" name="days" value="Day 2"> <span>Day 2 · <span data-day="1">Friday 18 December</span></span></label>
+          <p class="error" id="days-error" hidden>Choose at least one day.</p>
+        </fieldset>
+        <fieldset class="choice-group">
+          <legend>Will you need help finding accommodation in Ogbomoso?</legend>
+          <label class="choice"><input type="radio" name="accommodation" value="No" checked> <span>No</span></label>
+          <label class="choice"><input type="radio" name="accommodation" value="Yes"> <span>Yes, please send me options</span></label>
+        </fieldset>
+        <div class="field">
+          <label for="needs">Dietary or accessibility needs <span class="opt">(optional)</span></label>
+          <input id="needs" name="needs" type="text" maxlength="300">
+        </div>
+      </fieldset>
+
+      <fieldset class="form-block">
+        <legend>Present a talk</legend>
+        <fieldset class="choice-group">
+          <legend>Would you like to present in an oral session? <span class="req">*</span></legend>
+          <label class="choice"><input type="radio" name="presenting" value="No" checked> <span>No, I will attend only</span></label>
+          <label class="choice"><input type="radio" name="presenting" value="Yes" data-talk-option> <span>Yes, I would like to submit a talk</span></label>
+          <p class="hint" data-talk-closed hidden>Talk submissions have closed. You can still register to attend.</p>
+        </fieldset>
+
+        <fieldset id="talk" class="talk" hidden disabled>
+          <legend class="visually-hidden">Talk details</legend>
+          <p class="hint">Talks are 10 minutes. Oral sessions are on Day 1, so please also attend that day. Deadline: <strong data-deadline="talkSubmission">To be announced</strong>.</p>
+
+          <fieldset class="choice-group">
+            <legend>Which session? <span class="req">*</span></legend>
+            <label class="choice"><input type="radio" name="session" value="Published work" required> <span><strong>Published work</strong> · an accepted or published paper</span></label>
+            <label class="choice"><input type="radio" name="session" value="Work in progress" required> <span><strong>Work in progress</strong> · initial results, with 5 minutes of audience feedback</span></label>
+          </fieldset>
+
+          <div class="field-grid">
+            <div class="field field-wide">
+              <label for="talkTitle">Talk title <span class="req">*</span></label>
+              <input id="talkTitle" name="talkTitle" type="text" required maxlength="200">
+            </div>
+            <div class="field field-wide">
+              <label for="authors">Authors and affiliations <span class="req">*</span></label>
+              <input id="authors" name="authors" type="text" required maxlength="400" placeholder="For example: A. Adeyemi (LAUTECH), B. Bello (OAU)">
+            </div>
+            <div class="field">
+              <label for="presenterStatus">Your stage <span class="req">*</span></label>
+              <select id="presenterStatus" name="presenterStatus" required>
+                <option value="">Choose one</option>
+                <option>PhD student, year 1</option>
+                <option>PhD student, year 2</option>
+                <option>PhD student, year 3</option>
+                <option>PhD student, year 4 or later</option>
+                <option>MSc or MPhil student</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="supervisor">Supervisor <span class="opt">(optional)</span></label>
+              <input id="supervisor" name="supervisor" type="text" maxlength="160">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="abstract">Abstract <span class="req">*</span></label>
+            <textarea id="abstract" name="abstract" rows="7" required maxlength="2500" aria-describedby="abstract-count"></textarea>
+            <p class="hint" id="abstract-count"><span data-words>0</span> of 250 words</p>
+          </div>
+
+          <div class="field-grid" data-show-for="Published work" hidden>
+            <div class="field">
+              <label for="publishedVenue">Where was it published? <span class="req">*</span></label>
+              <input id="publishedVenue" name="publishedVenue" type="text" maxlength="200" placeholder="Venue and year, for example EMNLP 2025">
+            </div>
+            <div class="field">
+              <label for="paperLink">Link to the paper <span class="opt">(optional)</span></label>
+              <input id="paperLink" name="paperLink" type="url" maxlength="300" placeholder="https://">
+            </div>
+          </div>
+
+          <div class="field-grid" data-show-for="Work in progress" hidden>
+            <div class="field">
+              <label for="targetVenue">Target venue <span class="req">*</span></label>
+              <select id="targetVenue" name="targetVenue">
+                <option value="">Choose one</option>
+                <option>ACL</option>
+                <option>EMNLP</option>
+                <option>NAACL</option>
+                <option>NeurIPS</option>
+                <option>ICML</option>
+                <option>ICLR</option>
+                <option>A workshop at one of these</option>
+                <option>Not decided yet</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="feedbackWanted">What feedback would help most? <span class="opt">(optional)</span></label>
+              <input id="feedbackWanted" name="feedbackWanted" type="text" maxlength="300" placeholder="For example: baselines, evaluation, framing">
+            </div>
+          </div>
+        </fieldset>
+      </fieldset>
+
+      <fieldset class="form-block">
+        <legend>Consent</legend>
+        <label class="choice">
+          <input type="checkbox" name="consent" value="Yes" required>
+          <span>I agree that the organisers may store these details to organise the workshop and contact me about it. If I submit a talk, its title, authors and abstract may be shared with the selection committee and, if accepted, published in the programme. <span class="req">*</span></span>
+        </label>
+        <label class="choice">
+          <input type="checkbox" name="updates" value="Yes">
+          <span>Keep me informed about future workshops and the monthly review group.</span>
+        </label>
+      </fieldset>
+
+      <div class="hp" aria-hidden="true">
+        <label for="website">Leave this empty</label>
+        <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+      </div>
+
+      <p class="error form-error" id="form-error" role="alert" hidden></p>
+      <div class="form-actions">
+        <button class="btn btn-dark" type="submit" data-submit>Register</button>
+        <p class="hint">Fields marked <span class="req">*</span> are required.</p>
+      </div>
+    </form>
+
+    <section id="done" class="done" hidden tabindex="-1" aria-live="polite">
+      <h2 class="h3">Thank you, you are registered</h2>
+      <p data-done-text></p>
+      <p><a href="../#programme">See the programme</a></p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Organised by <span data-bind="event.organiser"></span>.</span>
+      <a data-email="event.contactEmail" hidden></a>
+    </div>
+  </footer>
+
+  <script src="register.js"></script>
+</body>
+</html>
