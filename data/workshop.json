@@ -77,7 +77,7 @@
     { "name": "Prof. Justice", "affiliation": "LAUTECH", "role": "Panel 1 moderator", "photo": "" },
     { "name": "Prof. Gambo", "affiliation": "Obafemi Awolowo University", "role": "Panel 1", "photo": "" },
     { "name": "Kyosuke Morita", "affiliation": "Lloyds Bank", "role": "Talk: AI and NLP in and for business", "photo": "" },
-    { "name": "Fiyinfoluwa", "affiliation": "", "role": "Panel 2 and talk", "photo": "" },
+    { "name": "Fiyinfoluwa Oyesanmi", "affiliation": "University of Johannesburg", "role": "Panel 2 and talk", "photo": "" },
     { "name": "Babajide Owoyele", "affiliation": "Hasso Plattner Institute", "role": "Talk: anatomy of an accepted paper", "photo": "" }
   ],
 
@@ -96,11 +96,11 @@
         { "time": "11:20", "title": "Panel 1: What counts for promotion?", "who": "Prof. Justice (moderator); Prof. Gambo; further panellists", "tag": "Panel" },
         { "time": "11:40", "title": "Oral session 2: Work in progress", "who": "Five 10-minute talks, each with 5 minutes of audience feedback", "tag": "Oral" },
         { "time": "13:00", "title": "Lunch", "type": "break" },
-        { "time": "14:00", "title": "Panel 2: The research tripod: compute, skill or interest, which leg gives way first?", "who": "Fiyinfoluwa; Nigerian lecturer; TBA", "tag": "Panel" },
+        { "time": "14:00", "title": "Panel 2: The research tripod: compute, skill or interest, which leg gives way first?", "who": "Fiyinfoluwa Oyesanmi; Nigerian lecturer; TBA", "tag": "Panel" },
         { "time": "14:20", "title": "Invited talk 2: AI and NLP: people, their culture and values", "who": "Student of Prof. Justice", "tag": "Invited" },
         { "time": "14:40", "title": "Break", "type": "break" },
         { "time": "14:50", "title": "AI and NLP in and for business", "who": "Kyosuke Morita, Lloyds Bank", "tag": "Talk" },
-        { "time": "15:10", "title": "AI and NLP research: overcoming the data-resource and compute dilemma", "who": "Fiyinfoluwa", "tag": "Talk" },
+        { "time": "15:10", "title": "AI and NLP research: overcoming the data-resource and compute dilemma", "who": "Fiyinfoluwa Oyesanmi", "tag": "Talk" },
         { "time": "15:30", "title": "Day 1 synthesis and call for project ideas", "who": "Organising team · ideas due by 20:00", "tag": "Plenary" }
       ]
     },
