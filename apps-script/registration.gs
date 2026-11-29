@@ -12,6 +12,10 @@
  * also added to the "Talks" sheet. Both sheets are created on first use.
  */
 
+// The Google Sheet that receives responses. Leave empty if this script was
+// created from the Sheet itself (Extensions -> Apps Script).
+var SHEET_ID = '1Z0o0HeZgYDTQj6p3w6ynYJeBzoIVQiKzwwfKuJ4wauE';
+
 var EVENT_NAME = 'Advancing African Research in AI and Natural Language Processing';
 var EVENT_DATES = '17–18 December 2026';
 var EVENT_PLACE = 'LAUTECH, Ogbomoso';
@@ -56,7 +60,7 @@ function doPost(e) {
     data.id = Utilities.getUuid().slice(0, 8).toUpperCase();
     data.status = 'Received';
 
-    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    var ss = SHEET_ID ? SpreadsheetApp.openById(SHEET_ID) : SpreadsheetApp.getActiveSpreadsheet();
     appendRow_(sheet_(ss, 'Registrations', REG_COLUMNS), REG_COLUMNS, data);
     if (presenting) appendRow_(sheet_(ss, 'Talks', TALK_COLUMNS), TALK_COLUMNS, data);
 
