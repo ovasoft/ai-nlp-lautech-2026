@@ -2,6 +2,7 @@
 // Settings come from ../data/workshop.json:
 //   forms.endpoint             Google Apps Script web-app URL (ends in /exec)
 //   forms.talkSubmissionCloses last day to submit talks, YYYY-MM-DD (optional)
+//   forms.registrationCloses   last day to register, YYYY-MM-DD (optional)
 //   deadlines.talkSubmission   deadline as shown to people
 (function () {
   'use strict';
@@ -12,6 +13,7 @@
   var submitBtn = form.querySelector('[data-submit]');
   var formError = document.getElementById('form-error');
   var endpoint = '';
+  var registrationClosed = false;
 
   function get(obj, path) {
     return path.split('.').reduce(function (o, k) { return o == null ? undefined : o[k]; }, obj);
@@ -40,6 +42,16 @@
     endpoint = get(data, 'forms.endpoint') || '';
     if (!filled(endpoint)) {
       document.querySelector('[data-closed]').hidden = false;
+      submitBtn.disabled = true;
+    }
+
+    var regCloses = get(data, 'forms.registrationCloses');
+    if (filled(regCloses) && new Date().toISOString().slice(0, 10) > regCloses) {
+      registrationClosed = true;
+      var note = document.querySelector('[data-closed]');
+      var shown = get(data, 'deadlines.registration');
+      note.textContent = 'Registration closed' + (filled(shown) ? ' on ' + shown : '') + '. Thank you for your interest.';
+      note.hidden = false;
       submitBtn.disabled = true;
     }
 
@@ -146,6 +158,10 @@
     }
     if (!checkTalkNeedsDay1()) {
       showError('Oral sessions are on Day 1. Please tick Day 1 if you are submitting a talk.');
+      return;
+    }
+    if (registrationClosed) {
+      showError('Registration has closed.');
       return;
     }
     if (!filled(endpoint)) {

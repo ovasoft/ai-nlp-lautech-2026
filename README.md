@@ -12,6 +12,7 @@ Everything that changes lives in `data/workshop.json`:
 | Talk submission and registration links | `links.talkSubmission`, `links.registration` (both point to the form) |
 | Where form responses are sent | `forms.endpoint` |
 | Last day to submit talks (YYYY-MM-DD) | `forms.talkSubmissionCloses` |
+| Last day to register (YYYY-MM-DD) | `forms.registrationCloses` |
 | Deadlines (shown as written) | `deadlines.talkSubmission`, `deadlines.registration` |
 | Speakers: name, affiliation, role, photo | `speakers` |
 | Programme for each day | `programme` |
@@ -39,7 +40,7 @@ Responses go to a Google Sheet through Google Apps Script:
 
 Each registration is added to a **Registrations** tab, and each talk submission also to a **Talks** tab with a Status column for selection. Both tabs are created on the first submission.
 
-Until `forms.endpoint` is set, the form shows "Registration is not open yet" and cannot be submitted. To stop new talk submissions after the deadline, set `forms.talkSubmissionCloses`; people can still register to attend.
+Until `forms.endpoint` is set, the form shows "Registration is not open yet" and cannot be submitted. After `forms.talkSubmissionCloses`, the talk option closes but people can still register to attend. After `forms.registrationCloses`, the whole form closes.
 
 To email each person a confirmation, set `SEND_CONFIRMATION = true` in the script and create a new deployment version.
 

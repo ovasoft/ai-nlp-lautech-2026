@@ -24,12 +24,13 @@
 
   "forms": {
     "endpoint": "https://script.google.com/macros/s/AKfycbz8Z_FY0xYH-e0ApMmVS7WSuoeRAHkakWXrQgRkhuKUTmM9BPmffyc_AFfIcXrSLw2ZDw/exec",
-    "talkSubmissionCloses": "2026-12-14"
+    "talkSubmissionCloses": "2026-12-14",
+    "registrationCloses": "2026-12-15"
   },
 
   "deadlines": {
     "talkSubmission": "14 December 2026",
-    "registration": ""
+    "registration": "15 December 2026"
   },
 
   "about": [
