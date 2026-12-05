@@ -166,7 +166,7 @@
       panel.id = id;
       panel.setAttribute('role', 'tabpanel');
       panel.setAttribute('aria-labelledby', btn.id);
-      var title = el('h3', 'day-title', day.label + ': ' + day.title + ' ');
+      var title = el('h3', 'day-title', (days.length > 1 ? day.label + ': ' : '') + day.title + ' ');
       if (filled(day.date)) title.append(el('span', null, '· ' + day.date));
       var ol = el('ol', 'schedule');
       ol.replaceChildren.apply(ol, (day.sessions || []).map(renderSlot));
@@ -200,6 +200,7 @@
     var start = 0;
     if (data.event && data.event.endDate === today) start = Math.min(1, buttons.length - 1);
     if (buttons.length) select(start, false);
+    tabs.hidden = buttons.length < 2;
   }
 
   function render(data) {

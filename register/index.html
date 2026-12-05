@@ -23,9 +23,9 @@
       </div>
     </nav>
     <div class="wrap hero-body hero-compact">
-      <p class="eyebrow eyebrow-accent"><span data-bind="event.dates"></span> · LAUTECH, Ogbomoso</p>
+      <p class="eyebrow eyebrow-accent"><span data-bind="event.dates"></span> · LAUTECH, Ogbomoso and online</p>
       <h1>Register for the workshop</h1>
-      <p class="lede">Register to attend, and tell us if you would like to present your research in one of the oral sessions.</p>
+      <p class="lede">Join us in person in Ogbomoso or online. Register to attend, and tell us if you would like to present your research in one of the oral sessions.</p>
     </div>
   </header>
 
@@ -91,19 +91,18 @@
 
       <fieldset class="form-block">
         <legend>Attendance</legend>
-        <fieldset class="choice-group" id="days">
-          <legend>Which days will you attend? <span class="req">*</span></legend>
-          <label class="choice"><input type="checkbox" name="days" value="Day 1"> <span>Day 1 · <span data-day="0">Thursday 17 December</span></span></label>
-          <label class="choice"><input type="checkbox" name="days" value="Day 2"> <span>Day 2 · <span data-day="1">Friday 18 December</span></span></label>
-          <p class="error" id="days-error" hidden>Choose at least one day.</p>
+        <fieldset class="choice-group" id="mode">
+          <legend>How will you attend on <span data-bind="event.dates">17 December 2026</span>? <span class="req">*</span></legend>
+          <label class="choice"><input type="radio" name="attendance" value="In person" required> <span><strong>In person</strong> · at <span data-bind="event.venue">the venue in Ogbomoso</span></span></label>
+          <label class="choice"><input type="radio" name="attendance" value="Online" required> <span><strong>Online</strong> · joining details are emailed before the event</span></label>
         </fieldset>
-        <fieldset class="choice-group">
+        <fieldset class="choice-group" data-in-person hidden>
           <legend>Will you need help finding accommodation in Ogbomoso?</legend>
           <label class="choice"><input type="radio" name="accommodation" value="No" checked> <span>No</span></label>
           <label class="choice"><input type="radio" name="accommodation" value="Yes"> <span>Yes, please send me options</span></label>
         </fieldset>
         <div class="field">
-          <label for="needs">Dietary or accessibility needs <span class="opt">(optional)</span></label>
+          <label for="needs">Dietary, accessibility or connection needs <span class="opt">(optional)</span></label>
           <input id="needs" name="needs" type="text" maxlength="300">
         </div>
       </fieldset>
@@ -119,7 +118,7 @@
 
         <fieldset id="talk" class="talk" hidden disabled>
           <legend class="visually-hidden">Talk details</legend>
-          <p class="hint">Talks are 10 minutes. Oral sessions are on Day 1, so please also attend that day. Deadline: <strong data-deadline="talkSubmission">To be announced</strong>.</p>
+          <p class="hint">Talks are 10 minutes and can be given in person or online. Deadline: <strong data-deadline="talkSubmission">To be announced</strong>.</p>
 
           <fieldset class="choice-group">
             <legend>Which session? <span class="req">*</span></legend>

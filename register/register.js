@@ -14,6 +14,7 @@
   var formError = document.getElementById('form-error');
   var endpoint = '';
   var registrationClosed = false;
+  var eventDates = '17 December 2026';
 
   function get(obj, path) {
     return path.split('.').reduce(function (o, k) { return o == null ? undefined : o[k]; }, obj);
@@ -30,13 +31,10 @@
       var v = get(data, n.getAttribute('data-email'));
       if (filled(v)) { n.href = 'mailto:' + v; n.textContent = v; n.hidden = false; }
     });
+    if (filled(get(data, 'event.dates'))) eventDates = data.event.dates;
     var deadline = get(data, 'deadlines.talkSubmission');
     document.querySelectorAll('[data-deadline="talkSubmission"]').forEach(function (n) {
       n.textContent = filled(deadline) ? deadline : 'To be announced';
-    });
-    (data.programme || []).forEach(function (day, i) {
-      var n = document.querySelector('[data-day="' + i + '"]');
-      if (n && filled(day.date)) n.textContent = day.date;
     });
 
     endpoint = get(data, 'forms.endpoint') || '';
@@ -66,6 +64,7 @@
       form.querySelector('[data-talk-option]').checked = true;
     }
     syncTalk();
+    syncMode();
   }
 
   // Show the talk section only when presenting, and the right follow-up fields per session.
@@ -93,26 +92,23 @@
     form.abstract.setCustomValidity(n > MAX_WORDS ? 'Please keep the abstract to ' + MAX_WORDS + ' words or fewer.' : '');
   }
 
-  function checkDays() {
-    var any = form.querySelectorAll('input[name="days"]:checked').length > 0;
-    document.getElementById('days-error').hidden = any;
-    document.getElementById('days').classList.toggle('is-invalid', !any);
-    return any;
-  }
-
-  function checkTalkNeedsDay1() {
-    var presenting = form.querySelector('input[name="presenting"]:checked').value === 'Yes';
-    var day1 = form.querySelector('input[name="days"][value="Day 1"]').checked;
-    return !presenting || day1;
+  function syncMode() {
+    var mode = form.querySelector('input[name="attendance"]:checked');
+    var inPerson = mode && mode.value === 'In person';
+    var block = form.querySelector('[data-in-person]');
+    block.hidden = !inPerson;
+    block.querySelectorAll('input').forEach(function (c) { c.disabled = !inPerson; });
   }
 
   function payload() {
     var fd = new FormData(form);
     var out = {};
     fd.forEach(function (value, key) {
-      if (key === 'days') out.days = out.days ? out.days + ', ' + value : value;
-      else out[key] = typeof value === 'string' ? value.trim() : value;
+      out[key] = typeof value === 'string' ? value.trim() : value;
     });
+    // The Sheet's "Days" column records the date and how the person attends.
+    out.days = eventDates + ' · ' + (out.attendance || '');
+    if (out.attendance !== 'In person') out.accommodation = 'N/A (online)';
     out.abstractWords = out.abstract ? words(out.abstract) : 0;
     out.submittedFrom = location.href;
     return out;
@@ -132,7 +128,7 @@
       text = 'We have received your registration and your talk submission, "' + data.talkTitle + '". ' +
         'The organisers will contact you at ' + data.email + ' about selection.';
     } else {
-      text = 'We have received your registration. The organisers will contact you at ' + data.email + ' with joining details.';
+      text = 'We have received your registration. ' + (data.attendance === 'Online' ? 'We will email the online joining details to ' + data.email + ' before the event.' : 'The organisers will contact you at ' + data.email + ' with venue details.');
     }
     document.querySelector('[data-done-text]').textContent = text;
     done.hidden = false;
@@ -142,7 +138,7 @@
 
   form.addEventListener('change', function (e) {
     if (e.target.name === 'presenting' || e.target.name === 'session') syncTalk();
-    if (e.target.name === 'days') checkDays();
+    if (e.target.name === 'attendance') syncMode();
   });
   form.abstract.addEventListener('input', updateWordCount);
 
@@ -150,14 +146,8 @@
     e.preventDefault();
     formError.hidden = true;
     updateWordCount();
-    var daysOk = checkDays();
-    if (!form.checkValidity() || !daysOk) {
+    if (!form.checkValidity()) {
       form.reportValidity();
-      if (!daysOk) document.getElementById('days').scrollIntoView({ behavior: 'smooth', block: 'center' });
-      return;
-    }
-    if (!checkTalkNeedsDay1()) {
-      showError('Oral sessions are on Day 1. Please tick Day 1 if you are submitting a talk.');
       return;
     }
     if (registrationClosed) {
