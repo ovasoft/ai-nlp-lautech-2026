@@ -89,48 +89,12 @@
     }
   ],
   "speakers": [
-    {
-      "name": "Jan Buys",
-      "affiliation": "University of Cape Town",
-      "role": "Keynote",
-      "photo": ""
-    },
-    {
-      "name": "Prof. Gerard de Melo",
-      "affiliation": "Hasso Plattner Institute",
-      "role": "Invited talk",
-      "photo": ""
-    },
-    {
-      "name": "Prof. Justice",
-      "affiliation": "LAUTECH",
-      "role": "Panel 1 moderator",
-      "photo": ""
-    },
-    {
-      "name": "Prof. Gambo",
-      "affiliation": "Obafemi Awolowo University",
-      "role": "Panel 1",
-      "photo": ""
-    },
-    {
-      "name": "Kyosuke Morita",
-      "affiliation": "Lloyds Bank",
-      "role": "Talk: AI and NLP in and for business",
-      "photo": ""
-    },
-    {
-      "name": "Fiyinfoluwa Oyesanmi",
-      "affiliation": "University of Johannesburg",
-      "role": "Panel 2 and talk",
-      "photo": ""
-    },
-    {
-      "name": "Babajide Owoyele",
-      "affiliation": "Hasso Plattner Institute",
-      "role": "Talk: anatomy of an accepted paper",
-      "photo": ""
-    }
+    { "name": "Prof. Gerard de Melo", "affiliation": "Hasso Plattner Institute", "role": "Invited talk", "photo": "" },
+    { "name": "Prof. Justice", "affiliation": "LAUTECH", "role": "Panel 1 moderator", "photo": "" },
+    { "name": "Prof. Gambo", "affiliation": "Obafemi Awolowo University", "role": "Panel 1", "photo": "" },
+    { "name": "Kyosuke Morita", "affiliation": "Lloyds Bank", "role": "Talk: AI and NLP in and for business", "photo": "" },
+    { "name": "Fiyinfoluwa Oyesanmi", "affiliation": "University of Johannesburg", "role": "Panel 2 and talk", "photo": "" },
+    { "name": "Babajide Owoyele", "affiliation": "Hasso Plattner Institute", "role": "Talk: anatomy of an accepted paper", "photo": "" }
   ],
   "programme": [
     {
@@ -140,7 +104,7 @@
       "sessions": [
         { "time": "08:30", "title": "Registration and online check-in", "who": "Organising team", "tag": "Arrival" },
         { "time": "09:00", "title": "Opening, goals and where we stand", "who": "Prof. Justice or LAUTECH leadership; Victor A. Omolaoye", "tag": "Opening" },
-        { "time": "09:20", "title": "Keynote: What a main-track paper requires", "who": "Jan Buys, University of Cape Town", "tag": "Keynote" },
+        { "time": "09:20", "title": "Keynote: What a main-track paper requires", "who": "Speaker to be announced", "tag": "Keynote" },
         { "time": "09:40", "title": "Oral session 1: Published work", "who": "Six 10-minute talks by PhD students", "tag": "Oral" },
         { "time": "10:40", "title": "Break", "type": "break" },
         { "time": "11:00", "title": "Invited talk 1: AI and NLP: overview, engineering and technicalities", "who": "Prof. Gerard de Melo, Hasso Plattner Institute", "tag": "Invited" },
