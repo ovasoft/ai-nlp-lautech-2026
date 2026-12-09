@@ -72,6 +72,7 @@
     { "name": "Prof. Gambo", "affiliation": "Obafemi Awolowo University", "role": "Panel 1", "photo": "" },
     { "name": "Kyosuke Morita", "affiliation": "Lloyds Bank", "role": "Talk: AI and NLP in and for business", "photo": "" },
     { "name": "Fiyinfoluwa Oyesanmi", "affiliation": "University of Johannesburg", "role": "Panel 2 and talk", "photo": "" },
+    { "name": "Akindele Tosin", "affiliation": "LAUTECH", "role": "Invited talk and Panel 3", "photo": "" },
     { "name": "Babajide Owoyele", "affiliation": "Hasso Plattner Institute", "role": "Talk: anatomy of an accepted paper", "photo": "" }
   ],
   "programme": [
@@ -87,14 +88,14 @@
         { "time": "11:15", "title": "Break", "type": "break" },
         { "time": "11:35", "title": "Invited talk 1: AI and NLP: overview, engineering and technicalities", "who": "Prof. Gerard de Melo, Hasso Plattner Institute", "tag": "Invited" },
         { "time": "11:55", "title": "Panel 1: What counts for promotion?", "who": "Prof. Justice (moderator); Prof. Gambo; further panellists", "tag": "Panel" },
-        { "time": "12:15", "title": "Invited talk 2: AI and NLP: people, their culture and values", "who": "Student of Prof. Justice", "tag": "Invited" },
+        { "time": "12:15", "title": "Invited talk 2: AI and NLP: people, their culture and values", "who": "Akindele Tosin, LAUTECH", "tag": "Invited" },
         { "time": "12:35", "title": "Anatomy of an accepted paper", "who": "Babajide Owoyele, Hasso Plattner Institute", "tag": "Talk" },
         { "time": "12:55", "title": "Lunch", "type": "break" },
         { "time": "13:55", "title": "Panel 2: The research tripod: compute, skill or interest, which leg gives way first?", "who": "Fiyinfoluwa Oyesanmi; Nigerian lecturer; TBA", "tag": "Panel" },
         { "time": "14:15", "title": "AI and NLP in and for business", "who": "Kyosuke Morita, Lloyds Bank", "tag": "Talk" },
         { "time": "14:35", "title": "AI and NLP research: overcoming the data-resource and compute dilemma", "who": "Fiyinfoluwa Oyesanmi, University of Johannesburg", "tag": "Talk" },
         { "time": "14:55", "title": "Break", "type": "break" },
-        { "time": "15:10", "title": "Panel 3: Getting through the review process", "who": "Students of Prof. Justice and Prof. Gambo; TBA", "tag": "Panel" },
+        { "time": "15:10", "title": "Panel 3: Getting through the review process", "who": "Akindele Tosin (LAUTECH); student of Prof. Gambo; TBA", "tag": "Panel" },
         { "time": "15:30", "title": "Next steps and commitments: paper teams, review group, compute", "who": "Victor A. Omolaoye; LAUTECH lead", "tag": "Plenary" },
         { "time": "15:50", "title": "Reflection and close", "who": "Organising team", "tag": "Close" },
         { "time": "16:05", "title": "End of workshop", "type": "break" }
