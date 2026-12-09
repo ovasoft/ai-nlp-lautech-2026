@@ -25,7 +25,7 @@
     <div class="wrap hero-body hero-compact">
       <p class="eyebrow eyebrow-accent"><span data-bind="event.dates"></span> · LAUTECH, Ogbomoso and online</p>
       <h1>Register for the workshop</h1>
-      <p class="lede">Join us in person in Ogbomoso or online. Register to attend, and tell us if you would like to present your work in progress in the oral session.</p>
+      <p class="lede">Join us in person in Ogbomoso or online. Register to attend, and tell us if you would like to give an oral talk.</p>
     </div>
   </header>
 
@@ -112,17 +112,17 @@
         <fieldset class="choice-group">
           <legend>Would you like to present in the oral session? <span class="req">*</span></legend>
           <label class="choice"><input type="radio" name="presenting" value="No" checked> <span>No, I will attend only</span></label>
-          <label class="choice"><input type="radio" name="presenting" value="Yes" data-talk-option> <span>Yes, I would like to present work in progress</span></label>
+          <label class="choice"><input type="radio" name="presenting" value="Yes" data-talk-option> <span>Yes, I would like to give an oral talk</span></label>
           <p class="hint" data-talk-closed hidden>Talk submissions have closed. You can still register to attend.</p>
         </fieldset>
 
         <fieldset id="talk" class="talk" hidden disabled>
           <legend class="visually-hidden">Talk details</legend>
-          <p class="hint">The oral session is for work in progress: a 10-minute talk on ongoing work with initial results, followed by 5 minutes of audience feedback. Talks can be given in person or online. Deadline: <strong data-deadline="talkSubmission">To be announced</strong>.</p>
+          <p class="hint">Oral talks are 10 minutes on your research, followed by 5 minutes of audience feedback. Talks can be given in person or online. Deadline: <strong data-deadline="talkSubmission">To be announced</strong>.</p>
 
           <fieldset class="choice-group" hidden>
             <legend>What kind of talk?</legend>
-            <label class="choice"><input type="radio" name="session" value="Work in progress" checked> <span>Work in progress</span></label>
+            <label class="choice"><input type="radio" name="session" value="Oral talk" checked> <span>Oral talk</span></label>
           </fieldset>
 
           <div class="field-grid">
@@ -169,7 +169,7 @@
             </div>
           </div>
 
-          <div class="field-grid" data-show-for="Work in progress" hidden>
+          <div class="field-grid" data-show-for="Oral talk" hidden>
             <div class="field">
               <label for="targetVenue">Target venue <span class="req">*</span></label>
               <select id="targetVenue" name="targetVenue">

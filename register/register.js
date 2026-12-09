@@ -83,7 +83,7 @@
       block.querySelectorAll('input, select').forEach(function (c) { c.disabled = !show; });
     });
     form.publishedVenue.required = on && chosen === 'Published work';
-    form.targetVenue.required = on && chosen === 'Work in progress';
+    form.targetVenue.required = on && chosen === 'Oral talk';
   }
 
   function updateWordCount() {
