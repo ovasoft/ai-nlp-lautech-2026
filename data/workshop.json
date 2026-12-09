@@ -29,6 +29,15 @@
     "talkSubmission": "14 December 2026",
     "registration": "15 December 2026"
   },
+  "keynote": {
+    "title": "What a main-track paper requires",
+    "when": "09:20 to 10:00 WAT · online",
+    "text": "The Editors-in-Chief of ACL Rolling Review, the peer-review system behind ACL, EMNLP and NAACL, on what reviewers and area chairs look for, how reviewing works in practice, and why good papers get rejected.",
+    "speakers": [
+      { "name": "Sarvnaz Karimi", "affiliation": "Monash University and CSIRO", "role": "Editor-in-Chief, ACL Rolling Review" },
+      { "name": "Giovanni Da San Martino", "affiliation": "University of Padova", "role": "Editor-in-Chief, ACL Rolling Review" }
+    ]
+  },
   "about": [
     { "title": "Artificial intelligence", "text": "Computer systems that recognise images, make predictions and reason. Most modern AI is machine learning: systems learn patterns from data rather than following hand-written rules." },
     { "title": "Natural language processing", "text": "The branch of AI that works with human language: translation, speech recognition, search and large language models. Africa has more than 2,000 languages, and most have little digital data or tooling." },

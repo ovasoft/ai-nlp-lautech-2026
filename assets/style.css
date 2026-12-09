@@ -196,3 +196,15 @@ input[aria-invalid="true"], .was-validated input:invalid, .was-validated select:
 [hidden] { display: none !important; }
 .field-grid > .field { margin-top: 0; }
 .field + .field-grid { margin-top: 20px; }
+
+/* Keynote */
+.keynote { padding-bottom: 40px; }
+.keynote .h2 { margin-bottom: 8px; }
+.key-when { margin: 0 0 16px; font-weight: 600; color: var(--green); }
+.key-text { color: var(--body); margin-bottom: 28px; }
+.key-people { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+.key-person { display: flex; gap: 18px; align-items: center; background: var(--deep); color: var(--on-deep); border-radius: var(--radius); padding: 24px; }
+.avatar-lg { flex: 0 0 72px; width: 72px; height: 72px; font-size: 24px; background: var(--accent); color: var(--deep); }
+.key-name { display: block; font-family: var(--head); font-weight: 700; font-size: 22px; line-height: 1.2; }
+.key-person .speaker-role { color: var(--accent); margin-top: 4px; }
+.key-person .speaker-org { color: var(--on-deep-muted); }

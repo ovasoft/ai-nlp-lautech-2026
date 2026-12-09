@@ -93,6 +93,15 @@
       li.append(el('strong', null, item.title), el('span', null, item.text));
       return li;
     },
+    keynote: function (item) {
+      var li = el('li', 'key-person');
+      var avatar = el('span', 'avatar avatar-lg', initials(item.name));
+      avatar.setAttribute('aria-hidden', 'true');
+      var info = el('div');
+      info.append(el('span', 'key-name', item.name), el('span', 'speaker-role', item.role), el('span', 'speaker-org', item.affiliation));
+      li.append(avatar, info);
+      return li;
+    },
     speakers: function (item) {
       var li = el('li', 'speaker');
       var avatar = el('span', 'avatar');
@@ -121,7 +130,8 @@
       stats: data.stats,
       outputs: data.outputs,
       speakers: data.speakers,
-      callSessions: get(data, 'callForTalks.sessions')
+      callSessions: get(data, 'callForTalks.sessions'),
+      keynote: get(data, 'keynote.speakers')
     };
     document.querySelectorAll('[data-list]').forEach(function (node) {
       var key = node.getAttribute('data-list');
@@ -212,6 +222,8 @@
     bindEmail(data);
     renderLists(data);
     renderProgramme(data);
+    var key = document.getElementById('keynote');
+    if (key) key.hidden = !(data.keynote && data.keynote.speakers && data.keynote.speakers.length);
   }
 
   fetch('data/workshop.json', { cache: 'no-cache' })

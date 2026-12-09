@@ -17,6 +17,7 @@
     <nav class="nav wrap" aria-label="Main">
       <a class="brand" href="#top" data-bind="event.shortName">AI &amp; NLP Workshop</a>
       <div class="nav-links">
+        <a href="#keynote">Keynote</a>
         <a href="#about">About</a>
         <a href="#programme">Programme</a>
         <a href="#speakers">Speakers</a>
@@ -47,6 +48,14 @@
         <h2 id="goal-h">Our goal</h2>
         <p data-bind="event.goal"></p>
       </div>
+    </section>
+
+    <section id="keynote" class="wrap section keynote" aria-labelledby="key-h" hidden>
+      <p class="eyebrow">Keynote</p>
+      <h2 id="key-h" class="h2" data-bind="keynote.title"></h2>
+      <p class="key-when" data-bind="keynote.when"></p>
+      <p class="lede key-text" data-bind="keynote.text"></p>
+      <ul class="key-people" data-list="keynote"></ul>
     </section>
 
     <section id="about" class="wrap section" aria-labelledby="about-h">
