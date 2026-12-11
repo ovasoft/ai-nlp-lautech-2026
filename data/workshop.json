@@ -14,7 +14,7 @@
     "organiser": "Victor A. Omolaoye (Hasso Plattner Institute), with LAUTECH",
     "contactEmail": "vomolaoye@gmail.com",
     "attendance": "Attend in person at the venue or join online. Online joining details are emailed to registered participants before the event.",
-    "timezoneNote": "Times are West Africa Time (WAT). Speakers join in person or online. Programme and speakers are provisional."
+    "timezoneNote": "Times are West Africa Time (WAT). Each session runs 20 minutes unless stated, with 5 minutes between sessions to change over. Speakers join in person or online."
   },
   "links": {
     "talkSubmission": "register/?type=talk",
@@ -84,21 +84,21 @@
         { "time": "08:30", "title": "Registration and online check-in", "who": "Organising team", "tag": "Arrival" },
         { "time": "09:00", "title": "Opening, goals and where we stand", "who": "Prof. Justice or LAUTECH leadership; Victor A. Omolaoye", "tag": "Opening" },
         { "time": "09:20", "title": "Keynote: What a main-track paper requires", "who": "Sarvnaz Karimi and Giovanni Da San Martino, Editors-in-Chief, ACL Rolling Review", "tag": "Keynote" },
-        { "time": "10:00", "title": "Oral talks", "who": "PhD students · 10-minute talks, each with 5 minutes of audience feedback", "tag": "Oral talks" },
-        { "time": "11:15", "title": "Break", "type": "break" },
+        { "time": "10:05", "title": "Oral talks", "who": "PhD students · 10-minute talks, each with 5 minutes of audience feedback", "tag": "Oral talks" },
+        { "time": "11:20", "title": "Break", "type": "break" },
         { "time": "11:35", "title": "Invited talk 1: AI and NLP: overview, engineering and technicalities", "who": "Prof. Gerard de Melo, Hasso Plattner Institute", "tag": "Invited" },
-        { "time": "11:55", "title": "Panel 1: What counts for promotion?", "who": "Prof. Justice (moderator); Prof. Gambo; further panellists", "tag": "Panel" },
-        { "time": "12:15", "title": "Invited talk 2: AI and NLP: people, their culture and values", "who": "Akindele Tosin, LAUTECH", "tag": "Invited" },
-        { "time": "12:35", "title": "Anatomy of an accepted paper", "who": "Babajide Owoyele, Hasso Plattner Institute", "tag": "Talk" },
-        { "time": "12:55", "title": "Lunch", "type": "break" },
-        { "time": "13:55", "title": "Panel 2: The research tripod: compute, skill or interest, which leg gives way first?", "who": "Fiyinfoluwa Oyesanmi; Nigerian lecturer; TBA", "tag": "Panel" },
-        { "time": "14:15", "title": "AI and NLP in and for business", "who": "Kyosuke Morita, Lloyds Bank", "tag": "Talk" },
-        { "time": "14:35", "title": "AI and NLP research: overcoming the data-resource and compute dilemma", "who": "Fiyinfoluwa Oyesanmi, University of Johannesburg", "tag": "Talk" },
-        { "time": "14:55", "title": "Break", "type": "break" },
-        { "time": "15:10", "title": "Panel 3: Getting through the review process", "who": "Akindele Tosin (LAUTECH); TBA", "tag": "Panel" },
-        { "time": "15:30", "title": "Next steps and commitments: paper teams, review group, compute", "who": "Victor A. Omolaoye; LAUTECH lead", "tag": "Plenary" },
-        { "time": "15:50", "title": "Reflection and close", "who": "Organising team", "tag": "Close" },
-        { "time": "16:05", "title": "End of workshop", "type": "break" }
+        { "time": "12:00", "title": "Panel 1: What counts for promotion?", "who": "Prof. Justice (moderator); Prof. Gambo; further panellists", "tag": "Panel" },
+        { "time": "12:25", "title": "Invited talk 2: AI and NLP: people, their culture and values", "who": "Akindele Tosin, LAUTECH", "tag": "Invited" },
+        { "time": "12:50", "title": "Anatomy of an accepted paper", "who": "Babajide Owoyele, Hasso Plattner Institute", "tag": "Talk" },
+        { "time": "13:10", "title": "Lunch", "type": "break" },
+        { "time": "14:10", "title": "Panel 2: The research tripod: compute, skill or interest, which leg gives way first?", "who": "Fiyinfoluwa Oyesanmi; Nigerian lecturer; TBA", "tag": "Panel" },
+        { "time": "14:35", "title": "AI and NLP in and for business", "who": "Kyosuke Morita, Lloyds Bank", "tag": "Talk" },
+        { "time": "15:00", "title": "AI and NLP research: overcoming the data-resource and compute dilemma", "who": "Fiyinfoluwa Oyesanmi, University of Johannesburg", "tag": "Talk" },
+        { "time": "15:20", "title": "Break", "type": "break" },
+        { "time": "15:35", "title": "Panel 3: Getting through the review process", "who": "Akindele Tosin (LAUTECH); TBA", "tag": "Panel" },
+        { "time": "16:00", "title": "Next steps and commitments: paper teams, review group, compute", "who": "Victor A. Omolaoye; LAUTECH lead", "tag": "Plenary" },
+        { "time": "16:25", "title": "Reflection and close", "who": "Organising team", "tag": "Close" },
+        { "time": "16:40", "title": "End of workshop", "type": "break" }
       ]
     }
   ]
