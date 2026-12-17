@@ -106,6 +106,8 @@
     ['16:40', 'End of workshop', '']
   ];
   var WARN_SEC = 120;
+  var CHANGEOVER = 5 * 60;
+  function hhmm(s) { return String(Math.floor(s / 3600)).padStart(2, '0') + ':' + String(Math.floor(s % 3600 / 60)).padStart(2, '0'); }
 
   var $ = function (id) { return document.getElementById(id); };
   var mode = 'manual';        // 'manual' or 'agenda'
@@ -149,7 +151,7 @@
   function tick() {
     var n = watNow();
     $('clock').textContent = String(Math.floor(n.sec / 3600)).padStart(2, '0') + ':' + String(Math.floor(n.sec % 3600 / 60)).padStart(2, '0') + ' WAT';
-    var secs, span, title, sub = '', nextTxt = '', state = '';
+    var secs, span, title, sub = '', nextTxt = '', state = '', changeover = false;
 
     if (mode === 'agenda') {
       var i = -1;
@@ -162,11 +164,22 @@
         span = Math.max(secs, 1);
       } else {
         var cur = AGENDA[i], nxt = AGENDA[i + 1];
-        title = cur[1]; sub = cur[2];
-        span = toSec(nxt[0]) - toSec(cur[0]);
-        secs = toSec(nxt[0]) - n.sec;
+        // Each session stops 5 minutes before the next one starts, to change over.
+        var gap = i + 1 === AGENDA.length - 1 ? 0 : CHANGEOVER;
+        var stop = toSec(nxt[0]) - gap;
         nextTxt = 'Next at ' + nxt[0] + ': <b>' + esc(nxt[1]) + '</b>';
-        state = 'until ' + nxt[0];
+        if (n.sec < stop) {
+          title = cur[1]; sub = cur[2];
+          span = stop - toSec(cur[0]);
+          secs = stop - n.sec;
+          state = 'until ' + hhmm(stop);
+        } else {
+          changeover = true;
+          title = 'Changeover'; sub = 'Getting ready for: ' + nxt[1] + (nxt[2] ? ' · ' + nxt[2] : '');
+          span = gap; secs = toSec(nxt[0]) - n.sec;
+          state = 'Next session starts at ' + nxt[0];
+          nextTxt = '';
+        }
       }
     } else {
       secs = left(); span = total;
@@ -181,8 +194,8 @@
     $('next').innerHTML = nextTxt;
     var frac = span > 0 ? 1 - Math.max(secs, 0) / span : 1;
     $('bar').style.width = (Math.min(Math.max(frac, 0), 1) * 100) + '%';
-    document.body.classList.toggle('over', secs <= 0 && (mode === 'manual' ? true : nextTxt !== ''));
-    document.body.classList.toggle('warn', secs > 0 && secs <= WARN_SEC);
+    document.body.classList.toggle('over', secs <= 0 && mode === 'manual');
+    document.body.classList.toggle('warn', changeover || (secs > 0 && secs <= WARN_SEC));
     document.title = fmt(Math.ceil(secs)) + ' · ' + title;
   }
   function esc(s) { return s.replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); }
