@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Session timer · AI &amp; NLP Workshop @ LAUTECH</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root { --deep:#10291F; --paper:#F4F1E8; --muted:#9FB5A8; --amber:#E8B04B; --red:#E0573F; --line:#2E4D3F; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--deep); color: var(--paper); font-family: Inter, system-ui, sans-serif; }
+  body { display: flex; flex-direction: column; transition: background .4s; }
+  body.warn { background: #3A2E0E; }
+  body.over { background: #4A1610; }
+  header { display: flex; justify-content: space-between; align-items: center; padding: 2.2vh 3vw; gap: 2vw; }
+  .brand { font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: clamp(14px, 1.6vw, 24px); }
+  .brand span { color: var(--amber); }
+  .clock { font-size: clamp(14px, 1.6vw, 24px); color: var(--muted); font-variant-numeric: tabular-nums; }
+  main { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 4vw; min-height: 0; }
+  .label { font-size: clamp(16px, 2.4vw, 40px); color: var(--amber); font-weight: 600; letter-spacing: .02em; max-width: 90vw; }
+  .sub { font-size: clamp(13px, 1.6vw, 26px); color: var(--muted); margin-top: .6vh; max-width: 90vw; }
+  .time { font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: min(30vw, 46vh); line-height: 1; font-variant-numeric: tabular-nums; letter-spacing: -.02em; margin: 2vh 0; }
+  body.warn .time { color: var(--amber); }
+  body.over .time { color: #FFB4A6; }
+  .state { font-size: clamp(14px, 2vw, 32px); color: var(--muted); min-height: 1.4em; }
+  body.over .state { color: #FFB4A6; font-weight: 600; }
+  .bar { width: min(80vw, 1400px); height: 1.2vh; min-height: 6px; background: var(--line); border-radius: 999px; overflow: hidden; margin-top: 3vh; }
+  .bar i { display: block; height: 100%; width: 0; background: var(--amber); transition: width .5s linear; }
+  body.over .bar i { background: var(--red); }
+  .next { margin-top: 3vh; font-size: clamp(13px, 1.5vw, 24px); color: var(--muted); }
+  .next b { color: var(--paper); font-weight: 600; }
+  footer { padding: 1.6vh 3vw 2.4vh; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; transition: opacity .3s; }
+  body.hide-controls footer { opacity: 0; pointer-events: none; }
+  button, input { font: inherit; font-size: 15px; }
+  button { background: transparent; color: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; cursor: pointer; }
+  button:hover { border-color: var(--amber); }
+  button.on { background: var(--amber); color: var(--deep); border-color: var(--amber); font-weight: 600; }
+  button.primary { background: var(--paper); color: var(--deep); border-color: var(--paper); font-weight: 600; min-width: 92px; }
+  .sep { width: 1px; height: 24px; background: var(--line); margin: 0 6px; }
+  input.min { width: 64px; background: transparent; color: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 8px 10px; text-align: center; }
+  input.lbl { width: 220px; background: transparent; color: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; }
+  .keys { width: 100%; text-align: center; color: var(--muted); font-size: 12px; margin-top: 4px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">AI &amp; NLP Workshop <span>@ LAUTECH</span></div>
+  <div class="clock" id="clock"></div>
+</header>
+
+<main>
+  <div class="label" id="label">Session timer</div>
+  <div class="sub" id="sub"></div>
+  <div class="time" id="time">10:00</div>
+  <div class="state" id="state"></div>
+  <div class="bar"><i id="bar"></i></div>
+  <div class="next" id="next"></div>
+</main>
+
+<footer id="controls">
+  <button id="modeAgenda" title="Count down to the next session on the programme">Agenda</button>
+  <span class="sep"></span>
+  <button data-min="5">5</button>
+  <button data-min="10">10</button>
+  <button data-min="15">15</button>
+  <button data-min="20">20</button>
+  <button data-min="25">25</button>
+  <button data-min="40">40</button>
+  <input class="min" id="custom" type="number" min="1" max="240" placeholder="min" aria-label="Custom minutes">
+  <input class="lbl" id="customLabel" type="text" placeholder="Label, e.g. speaker name" aria-label="Label">
+  <span class="sep"></span>
+  <button class="primary" id="start">Start</button>
+  <button id="plus">+1 min</button>
+  <button id="minus">−1 min</button>
+  <button id="reset">Reset</button>
+  <button id="full">Full screen</button>
+  <button id="hide">Hide controls</button>
+  <div class="keys">Space start/pause · R reset · ↑/↓ ±1 min · A agenda · F full screen · H hide/show controls</div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  // Programme, West Africa Time (UTC+1), Thursday 17 December 2026.
+  var DAY = '2026-12-17';
+  var AGENDA = [
+    ['08:30', 'Registration and online check-in', ''],
+    ['09:00', 'Opening, goals and where we stand', 'Victor A. Omolaoye'],
+    ['09:20', 'Keynote: What a main-track paper requires', 'Sarvnaz Karimi and Giovanni Da San Martino'],
+    ['10:05', 'Oral talks', '10-minute talks, each with 5 minutes of feedback'],
+    ['11:20', 'Break', ''],
+    ['11:35', 'Invited talk: AI and NLP: overview, engineering and technicalities', 'Prof. Gerard de Melo, HPI'],
+    ['12:00', 'Panel: What counts for promotion?', 'Moderated by Prof. Justice'],
+    ['12:25', 'Invited talk: AI and NLP: people, their culture and values', 'Akindele Tosin, LAUTECH'],
+    ['12:50', 'Anatomy of an accepted paper', 'Babajide Owoyele, HPI'],
+    ['13:10', 'Lunch', ''],
+    ['14:10', 'Panel: The research tripod: compute, skill or interest?', ''],
+    ['14:35', 'AI and NLP in and for business', 'Kyosuke Morita, Lloyds Bank'],
+    ['15:00', 'Overcoming the data-resource and compute dilemma', 'Fiyinfoluwa Oyesanmi, University of Johannesburg'],
+    ['15:20', 'Break', ''],
+    ['15:35', 'Panel: Getting through the review process', ''],
+    ['16:00', 'Next steps and commitments', ''],
+    ['16:25', 'Reflection and close', ''],
+    ['16:40', 'End of workshop', '']
+  ];
+  var WARN_SEC = 120;
+
+  var $ = function (id) { return document.getElementById(id); };
+  var mode = 'manual';        // 'manual' or 'agenda'
+  var total = 10 * 60;        // seconds, manual mode
+  var remaining = total;      // seconds left when paused
+  var endAt = 0;              // ms timestamp when running
+  var running = false;
+  var label = '';
+
+  function watNow() {
+    var d = new Date(Date.now() + 60 * 60000);
+    return { day: d.toISOString().slice(0, 10), sec: d.getUTCHours() * 3600 + d.getUTCMinutes() * 60 + d.getUTCSeconds() };
+  }
+  function toSec(t) { var p = t.split(':'); return p[0] * 3600 + p[1] * 60; }
+  function fmt(s) {
+    var neg = s < 0; s = Math.abs(Math.round(s));
+    var h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), x = s % 60;
+    var out = (h ? h + ':' + String(m).padStart(2, '0') : String(m).padStart(2, '0')) + ':' + String(x).padStart(2, '0');
+    return (neg ? '+' : '') + out;
+  }
+
+  function setPreset(min, lbl) {
+    mode = 'manual';
+    total = Math.max(1, Math.round(min * 60));
+    remaining = total; running = false;
+    if (lbl !== undefined) label = lbl;
+    refreshButtons(); tick();
+  }
+
+  function refreshButtons() {
+    $('modeAgenda').classList.toggle('on', mode === 'agenda');
+    document.querySelectorAll('[data-min]').forEach(function (b) {
+      b.classList.toggle('on', mode === 'manual' && total === +b.dataset.min * 60);
+    });
+    $('start').textContent = running ? 'Pause' : (mode === 'manual' && remaining !== total ? 'Resume' : 'Start');
+    $('start').disabled = mode === 'agenda';
+  }
+
+  function left() { return running ? (endAt - Date.now()) / 1000 : remaining; }
+
+  function tick() {
+    var n = watNow();
+    $('clock').textContent = String(Math.floor(n.sec / 3600)).padStart(2, '0') + ':' + String(Math.floor(n.sec % 3600 / 60)).padStart(2, '0') + ' WAT';
+    var secs, span, title, sub = '', nextTxt = '', state = '';
+
+    if (mode === 'agenda') {
+      var i = -1;
+      AGENDA.forEach(function (a, k) { if (toSec(a[0]) <= n.sec) i = k; });
+      if (n.day !== DAY || i < 0 || i >= AGENDA.length - 1) {
+        var first = AGENDA[0];
+        title = n.day < DAY || i < 0 ? 'Starting soon' : 'Thank you';
+        sub = n.day === DAY && i < 0 ? 'Registration opens at ' + first[0] + ' WAT' : '';
+        secs = n.day === DAY && i < 0 ? toSec(first[0]) - n.sec : 0;
+        span = Math.max(secs, 1);
+      } else {
+        var cur = AGENDA[i], nxt = AGENDA[i + 1];
+        title = cur[1]; sub = cur[2];
+        span = toSec(nxt[0]) - toSec(cur[0]);
+        secs = toSec(nxt[0]) - n.sec;
+        nextTxt = 'Next at ' + nxt[0] + ': <b>' + esc(nxt[1]) + '</b>';
+        state = 'until ' + nxt[0];
+      }
+    } else {
+      secs = left(); span = total;
+      title = label || 'Session timer';
+      state = secs < 0 ? 'Time is up' : running ? '' : (remaining === total ? 'Ready' : 'Paused');
+    }
+
+    $('label').textContent = title;
+    $('sub').textContent = sub;
+    $('time').textContent = fmt(Math.ceil(secs));
+    $('state').textContent = mode === 'manual' && secs < 0 ? 'Time is up · over by ' + fmt(-Math.ceil(secs)).replace('+', '') : state;
+    $('next').innerHTML = nextTxt;
+    var frac = span > 0 ? 1 - Math.max(secs, 0) / span : 1;
+    $('bar').style.width = (Math.min(Math.max(frac, 0), 1) * 100) + '%';
+    document.body.classList.toggle('over', secs <= 0 && (mode === 'manual' ? true : nextTxt !== ''));
+    document.body.classList.toggle('warn', secs > 0 && secs <= WARN_SEC);
+    document.title = fmt(Math.ceil(secs)) + ' · ' + title;
+  }
+  function esc(s) { return s.replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); }
+
+  function toggle() {
+    if (mode !== 'manual') return;
+    if (running) { remaining = left(); running = false; }
+    else { endAt = Date.now() + remaining * 1000; running = true; }
+    refreshButtons(); tick();
+  }
+  function adjust(d) {
+    if (mode !== 'manual') return;
+    if (running) endAt += d * 1000; else remaining += d;
+    total = Math.max(total + d, 60);
+    tick(); refreshButtons();
+  }
+  function reset() { if (mode === 'manual') { remaining = total; running = false; refreshButtons(); tick(); } }
+  function agenda() { mode = 'agenda'; running = false; refreshButtons(); tick(); }
+  function full() {
+    try {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+      else document.exitFullscreen();
+    } catch (e) {}
+  }
+  function hide() {
+    document.body.classList.toggle('hide-controls');
+    $('hide').textContent = document.body.classList.contains('hide-controls') ? 'Show controls' : 'Hide controls';
+  }
+
+  document.querySelectorAll('[data-min]').forEach(function (b) {
+    b.addEventListener('click', function () { setPreset(+b.dataset.min, $('customLabel').value.trim()); });
+  });
+  $('custom').addEventListener('change', function () { var v = +this.value; if (v > 0) setPreset(v, $('customLabel').value.trim()); });
+  $('customLabel').addEventListener('input', function () { label = this.value.trim(); if (mode === 'manual') tick(); });
+  $('modeAgenda').addEventListener('click', agenda);
+  $('start').addEventListener('click', toggle);
+  $('plus').addEventListener('click', function () { adjust(60); });
+  $('minus').addEventListener('click', function () { adjust(-60); });
+  $('reset').addEventListener('click', reset);
+  $('full').addEventListener('click', full);
+  $('hide').addEventListener('click', hide);
+  // Clicking the empty screen brings the controls back.
+  document.querySelector('main').addEventListener('click', function () {
+    if (document.body.classList.contains('hide-controls')) hide();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.target.tagName === 'INPUT') return;
+    var k = e.key.toLowerCase();
+    if (k === ' ') { e.preventDefault(); toggle(); }
+    else if (k === 'r') reset();
+    else if (k === 'arrowup') adjust(60);
+    else if (k === 'arrowdown') adjust(-60);
+    else if (k === 'a') agenda();
+    else if (k === 'f') full();
+    else if (k === 'h') hide();
+  });
+
+  // Start in agenda mode on the workshop day, otherwise a 10-minute timer.
+  if (watNow().day === DAY) agenda(); else setPreset(10);
+  setInterval(tick, 250);
+})();
+</script>
+</body>
+</html>
