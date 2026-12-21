@@ -62,3 +62,10 @@ python3 -m http.server 8000
 ```
 
 Then open http://localhost:8000.
+
+### Sending the slides (`apps-script/send-slides.gs`)
+
+Paste the file at the end of the registration script in the Apps Script editor (no redeploy needed).
+Import the unified attendance sheet into the registration spreadsheet as a tab named `Attendance`,
+set `SLIDES_LINK` in the editor, then run `previewSlidesRecipients`, `sendSlidesTestToMe` and `sendSlides`.
+Keep the attendance data in the Google Sheet only: this repository is public.
