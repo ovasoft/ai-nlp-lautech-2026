@@ -54,6 +54,7 @@ function doPost(e) {
     var data = JSON.parse((e && e.postData && e.postData.contents) || '{}');
     if (data.website) return json_({ ok: true }); // spam trap
     if (data.kind === 'note') return note_(data);
+    if (data.kind === 'attended') return attended_(data);
 
     var missing = REQUIRED.filter(function (k) { return !clean_(data[k]); });
     var presenting = data.presenting === 'Yes';
@@ -345,3 +346,25 @@ function sendAnalysisTo_(to) {
   if (REPLY_TO) options.replyTo = REPLY_TO;
   MailApp.sendEmail(to, ANALYSIS_SUBJECT, text, options);
 }
+
+// ---------------------------------------------------------------------------
+// Post-workshop attendance (attended/ page): people who attended without
+// registering, e.g. invited by a participant. Rows go to "Post-workshop".
+// ---------------------------------------------------------------------------
+
+var ATTENDED_COLUMNS = [
+  ['Submitted at', 'submittedAt'], ['Full name', 'fullName'], ['Email', 'email'], ['Institution', 'institution'],
+  ['Role', 'role'], ['Attended', 'attendance'], ['Invited by', 'invitedBy'], ['Name in meeting', 'nameInMeeting'],
+  ['Consent', 'consent']
+];
+
+function attended_(data) {
+  var missing = ['fullName', 'institution', 'attendance', 'consent'].filter(function (k) { return !clean_(data[k]); });
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(clean_(data.email))) missing.push('email');
+  if (missing.length) return json_({ ok: false, error: 'Missing or invalid: ' + missing.join(', ') });
+  data.submittedAt = new Date();
+  var ss = SHEET_ID ? SpreadsheetApp.openById(SHEET_ID) : SpreadsheetApp.getActiveSpreadsheet();
+  appendRow_(sheet_(ss, 'Post-workshop', ATTENDED_COLUMNS), ATTENDED_COLUMNS, data);
+  return json_({ ok: true });
+}
+

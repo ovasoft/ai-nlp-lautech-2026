@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>I attended: Advancing African Research in AI and NLP</title>
+  <meta name="description" content="Attended the AI and NLP workshop at LAUTECH on 17 December 2026? Leave your details to receive the slides and future updates.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to form</a>
+
+  <header class="hero">
+    <nav class="nav wrap" aria-label="Main">
+      <a class="brand" href="../">AI &amp; NLP Workshop</a>
+      <div class="nav-links">
+        <a href="../#programme">Programme</a>
+        <a href="../#speakers">Speakers</a>
+      </div>
+    </nav>
+    <div class="wrap hero-body hero-compact">
+      <p class="eyebrow eyebrow-accent">17 December 2026 · LAUTECH, Ogbomoso and online</p>
+      <h1>Did you attend the workshop?</h1>
+      <p class="lede">If you joined us in Ogbomoso or online but did not register, or someone invited you, leave your details here. We will send you the slides and keep you updated on what comes next.</p>
+    </div>
+  </header>
+
+  <main id="main" class="wrap form-page">
+    <form id="att" novalidate>
+      <fieldset class="form-block">
+        <legend>About you</legend>
+        <div class="field-grid">
+          <div class="field">
+            <label for="fullName">Full name <span class="req">*</span></label>
+            <input id="fullName" name="fullName" type="text" autocomplete="name" required maxlength="120">
+          </div>
+          <div class="field">
+            <label for="email">Email <span class="req">*</span></label>
+            <input id="email" name="email" type="email" autocomplete="email" required maxlength="160">
+          </div>
+          <div class="field">
+            <label for="institution">Institution or organisation <span class="req">*</span></label>
+            <input id="institution" name="institution" type="text" autocomplete="organization" required maxlength="160">
+          </div>
+          <div class="field">
+            <label for="role">Role <span class="opt">(optional)</span></label>
+            <input id="role" name="role" type="text" maxlength="80" placeholder="e.g. Lecturer, PhD student">
+          </div>
+        </div>
+
+        <fieldset class="choice-group" id="mode">
+          <legend>How did you attend? <span class="req">*</span></legend>
+          <label class="choice"><input type="radio" name="attendance" value="In person" required> <span>In person, in Ogbomoso</span></label>
+          <label class="choice"><input type="radio" name="attendance" value="Online" required> <span>Online, on Microsoft Teams</span></label>
+        </fieldset>
+
+        <div class="field">
+          <label for="invitedBy">Who invited you? <span class="opt">(optional)</span></label>
+          <input id="invitedBy" name="invitedBy" type="text" maxlength="120" placeholder="Name of the participant who invited you">
+        </div>
+        <div class="field">
+          <label for="nameInMeeting">Name you used in the online meeting <span class="opt">(optional)</span></label>
+          <input id="nameInMeeting" name="nameInMeeting" type="text" maxlength="120">
+        </div>
+      </fieldset>
+
+      <fieldset class="form-block">
+        <legend>Consent</legend>
+        <label class="choice">
+          <input type="checkbox" name="consent" value="Yes" required>
+          <span>The organisers may store these details to send me the workshop slides and updates about follow-up activities. <span class="req">*</span></span>
+        </label>
+      </fieldset>
+
+      <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+      <p class="error form-error" id="form-error" role="alert" hidden></p>
+      <div class="form-actions">
+        <button class="btn btn-dark" type="submit" id="submit">Send my details</button>
+      </div>
+    </form>
+
+    <section id="done" class="done" hidden tabindex="-1" aria-live="polite">
+      <h2 class="h3">Thank you</h2>
+      <p data-done-text></p>
+      <p><a href="../">Back to the workshop page</a></p>
+    </section>
+  </main>
+
+  <script>
+  (function () {
+    'use strict';
+    var form = document.getElementById('att');
+    var err = document.getElementById('form-error');
+    var btn = document.getElementById('submit');
+    var endpoint = '';
+    fetch('../data/workshop.json', { cache: 'no-cache' })
+      .then(function (r) { return r.json(); })
+      .then(function (d) { endpoint = (d.forms && d.forms.endpoint) || ''; })
+      .catch(function () {});
+
+    function fail(msg) { err.textContent = msg; err.hidden = false; }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      err.hidden = true;
+      var fd = new FormData(form), data = { kind: 'attended' };
+      fd.forEach(function (v, k) { data[k] = String(v).trim(); });
+      var missing = [];
+      if (!data.fullName) missing.push('full name');
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(data.email || '')) missing.push('a valid email');
+      if (!data.institution) missing.push('institution');
+      if (!data.attendance) missing.push('how you attended');
+      if (data.consent !== 'Yes') missing.push('consent');
+      document.getElementById('mode').classList.toggle('is-invalid', !data.attendance);
+      if (missing.length) { fail('Please add ' + missing.join(', ') + '.'); return; }
+      if (!endpoint) { fail('The form is not connected yet. Please email vomolaoye@gmail.com instead.'); return; }
+      btn.disabled = true; btn.textContent = 'Sending…';
+      fetch(endpoint, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data) })
+        .then(function () {
+          form.hidden = true;
+          document.querySelector('[data-done-text]').textContent =
+            'We have your details. We will send the slides and future updates to ' + data.email + '.';
+          var done = document.getElementById('done'); done.hidden = false; done.focus();
+        })
+        .catch(function () {
+          btn.disabled = false; btn.textContent = 'Send my details';
+          fail('Something went wrong. Check your connection and try again, or email vomolaoye@gmail.com.');
+        });
+    });
+  })();
+  </script>
+</body>
+</html>

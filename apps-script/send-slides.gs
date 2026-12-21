@@ -9,11 +9,13 @@
 //    can view", and paste the folder link into SLIDES_LINK.
 // 3. Run previewSlidesRecipients and check the list in the log.
 // 4. Run sendSlidesTestToMe and check the email.
-// 5. Run sendSlides. Sent addresses are logged in the "Slides sent" tab, so a
+// 5. Run sendSlides. People who later register on the attended/ page (the
+//    "Post-workshop" tab) are picked up when you run sendSlides again. Sent addresses are logged in the "Slides sent" tab, so a
 //    second run skips them (useful if the daily quota runs out).
 // ---------------------------------------------------------------------------
 
 var SLIDES_LINK = ''; // Google Drive folder link
+var ATTENDED_PAGE = 'https://ovasoft.github.io/ai-nlp-lautech-2026/attended/';
 
 // The tab holding the unified attendance sheet (downloaded from Claude and
 // imported into this spreadsheet). Its header row has Name, Mode, Email, Note.
@@ -48,6 +50,19 @@ function slidesRecipients_(ss) {
     if (seen[key]) continue;
     seen[key] = true;
     out.push([name, email]);
+  }
+  // People who registered after the workshop on the attended/ page.
+  var post = ss.getSheetByName('Post-workshop');
+  if (post && post.getLastRow() > 1) {
+    var pd = post.getDataRange().getValues(), ph = pd[0].map(String);
+    var pn = ph.indexOf('Full name'), pe = ph.indexOf('Email');
+    for (var q = 1; q < pd.length; q++) {
+      var pName = String(pd[q][pn] || '').trim(), pEmail = String(pd[q][pe] || '').trim().replace(/^'/, '');
+      if (!pName || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(pEmail) || seen[pEmail.toLowerCase()]) continue;
+      if (SLIDES_EXCLUDE.indexOf(pName) >= 0) continue;
+      seen[pEmail.toLowerCase()] = true;
+      out.push([pName, pEmail]);
+    }
   }
   return { list: out, skipped: skipped };
 }
@@ -102,6 +117,7 @@ function slidesMail_(to, name) {
       '<p style="margin:0 0 20px;font-size:13px;color:#5a625d">If the button does not work, copy this link:<br>' +
         '<a href="' + esc_(SLIDES_LINK) + '" style="color:#1f5c46;word-break:break-all">' + esc_(SLIDES_LINK) + '</a></p>' +
       '<p style="margin:0 0 14px;font-size:16px;line-height:1.55;color:#1e2622">The slides are shared for your own learning. Please ask the speakers before reusing their material elsewhere.</p>' +
+      '<p style="margin:0 0 14px;font-size:16px;line-height:1.55;color:#1e2622"><b>Did you invite someone?</b> If a colleague or student attended at your invitation, please ask them to leave their details on our <a href="' + ATTENDED_PAGE + '" style="color:#1f5c46">post-workshop attendance page</a>, so they also receive the slides and future updates from us.</p>' +
       '<p style="margin:22px 0 0;font-size:16px;color:#1e2622">With thanks,<br><b>Victor A. Omolaoye</b><br><span style="color:#5a625d;font-size:14px">On behalf of the organisers</span></p>' +
     '</td></tr>' +
   '</table></div>';
@@ -110,6 +126,7 @@ function slidesMail_(to, name) {
     'Thank you for taking part in "Advancing African Research in AI and Natural Language Processing" on Thursday 17 December 2026.', '',
     'The slides from the sessions are now available: ' + SLIDES_LINK, '',
     'The slides are shared for your own learning. Please ask the speakers before reusing their material elsewhere.', '',
+    'Did you invite someone? If a colleague or student attended at your invitation, please ask them to leave their details on our post-workshop attendance page, so they also receive the slides and future updates from us: ' + ATTENDED_PAGE, '',
     'With thanks,', 'Victor A. Omolaoye, on behalf of the organisers'
   ].join('\n');
   MailApp.sendEmail({
